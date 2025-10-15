@@ -1,0 +1,11 @@
+[package]
+name = "blendiff"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+blend = "0.8.0"
+clap = { version = "4.5.49", features = ["derive"] }
+libflate = "2.1.0"
+regex = "1.12.2"
+tempfile = "3.23.0"
