@@ -82,18 +82,12 @@ pub fn main() -> Result<(), Box<dyn Error>> {
     let blendump2_path = output_path(tmp_dir.path(), &args.blend2, "2")?;
     fs::write(&blendump2_path, &blendump2)?;
 
-    let exit_status = Command::new(&args.difftool)
+    let difftool = shlex::split(&args.difftool).ok_or("Invalid difftool commandline")?;
+    Command::new(&difftool[0])
+        .args(&difftool[1..])
         .arg(blendump1_path)
         .arg(blendump2_path)
         .spawn()?
         .wait()?;
-    if !exit_status.success() {
-        return Err(format!(
-            "{} failed: {}",
-            args.difftool,
-            exit_status.code().unwrap_or(-999),
-        )
-        .into());
-    }
     Ok(())
 }
